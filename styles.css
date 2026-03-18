@@ -1,0 +1,194 @@
+/* Небольшие стили поверх Tailwind (CDN) */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Фото: на телефоне стоит СВЕРХУ текста, на планшете/десктопе накладывается как в образце */
+.hero-photo-wrap {
+  position: static;
+  width: min(420px, 92vw);
+  margin: 0 auto 16px;
+}
+
+.hero-photo__img {
+  height: clamp(22rem, 92vw, 30rem);
+}
+
+.hero-content {
+  padding-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .hero-photo-wrap {
+    position: absolute;
+    left: 24px;
+    top: 40px;
+    width: clamp(19rem, 32vw, 24rem);
+    margin: 0;
+  }
+
+  .hero-photo__img {
+    height: clamp(30rem, 44vw, 34rem);
+  }
+
+  .hero-content {
+    padding-top: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-photo-wrap {
+    left: -40px;
+    top: -14px;
+    width: clamp(22rem, 26vw, 26.5rem);
+  }
+
+  .hero-photo__img {
+    height: clamp(34rem, 38vw, 38.5rem);
+  }
+
+  .hero-content {
+    padding-top: 3rem;
+  }
+}
+
+.bg-sand-pattern {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffffff' stop-opacity='0.25'/><stop offset='1' stop-color='%23f59e0b' stop-opacity='0.22'/></linearGradient></defs><g fill='none' stroke='url(%23g)' stroke-width='1.2' stroke-linecap='round' opacity='0.8'><path d='M-50 80 C 160 10, 320 180, 520 120 S 820 40, 980 140'/><path d='M-80 160 C 140 70, 330 260, 520 190 S 830 120, 980 220'/><path d='M-90 240 C 120 140, 330 320, 520 260 S 830 220, 980 310'/><path d='M-90 320 C 120 220, 330 400, 520 340 S 830 320, 980 400'/><path d='M-90 400 C 120 300, 330 480, 520 420 S 830 420, 980 480'/></g></svg>"),
+    radial-gradient(1000px circle at 10% 10%, rgba(255, 255, 255, 0.22), transparent 55%),
+    radial-gradient(900px circle at 80% 30%, rgba(255, 255, 255, 0.12), transparent 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.085), transparent 35%);
+  background-size: 900px 600px, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* "Чипы" технологий в проектах */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(51, 65, 85);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: white;
+  background: #f5a23a;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.btn-primary:hover {
+  background: #e7912c;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: rgb(15, 23, 42);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
+}
+
+/* Печатная версия (PDF): фото сверху, без наложений и без фона */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: white !important;
+  }
+
+  .bg-sand-pattern {
+    background: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-photo-wrap {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 0 12px !important;
+    break-inside: avoid;
+  }
+
+  .hero-photo-wrap > div {
+    background: transparent !important;
+  }
+
+  .hero-photo__img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 85mm !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: transparent !important;
+  }
+
+  .hero-content {
+    padding-top: 0 !important;
+  }
+
+  /* Кнопки в PDF не нужны */
+  .btn-primary,
+  .btn-ghost,
+  #toast {
+    display: none !important;
+  }
+}
+
